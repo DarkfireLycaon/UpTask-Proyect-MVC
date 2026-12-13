@@ -18,14 +18,14 @@ class Email {
     public function enviarConfirmacion(){
         $mail = new PHPMailer();
 $mail->isSMTP();
-$mail->Host = 'sandbox.smtp.mailtrap.io';
+$mail->Host = $_ENV['MAIL_HOST'];
 $mail->SMTPAuth = true;
-$mail->Port = 2525;
-$mail->Username = 'abe8c22a82ead1';
-$mail->Password = '5e20317afaf48d';
+$mail->Port = (int)($_ENV['MAIL_PORT'] ?? 2525);
+$mail->Username = $_ENV['MAIL_USER'];
+$mail->Password = $_ENV['MAIL_PASS'];
 
-$mail->setFrom('cuentas@uptask.com');
-$mail->addAddress('cuentas@uptask.com', 'uptask.com');
+$mail->setFrom($_ENV['MAIL_FROM']);
+$mail->addAddress($this->email, $this->nombre);
 $mail->Subject = 'Confirm your account';
 
 $mail->isHTML(TRUE);
@@ -44,14 +44,14 @@ $mail->send();
     public function enviarInstrucciones(){
         $mail = new PHPMailer();
         $mail->isSMTP();
-        $mail->Host = 'sandbox.smtp.mailtrap.io';
+        $mail->Host = $_ENV['MAIL_HOST'];
         $mail->SMTPAuth = true;
-        $mail->Port = 2525;
-        $mail->Username = 'abe8c22a82ead1';
-        $mail->Password = '5e20317afaf48d';
+        $mail->Port = (int)($_ENV['MAIL_PORT'] ?? 2525);
+        $mail->Username = $_ENV['MAIL_USER'];
+        $mail->Password = $_ENV['MAIL_PASS'];
         
-        $mail->setFrom('cuentas@uptask.com');
-        $mail->addAddress('cuentas@uptask.com', 'uptask.com');
+        $mail->setFrom($_ENV['MAIL_FROM']);
+        $mail->addAddress($this->email, $this->nombre);
         $mail->Subject = 'Reset your password';
         
         $mail->isHTML(TRUE);
